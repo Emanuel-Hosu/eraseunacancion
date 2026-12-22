@@ -25,6 +25,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;
 #reto{font:700 31px/1.1 Al,serif;color:var(--g)}#aviso{opacity:.92}
 .vid{width:min(100%,400px);aspect-ratio:16/9;min-height:200px;background:#0d0b26;overflow:hidden;position:relative}
 .vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.s>#yt{visibility:hidden}
 .on{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:64px}
 .on i{width:9px;height:100%;background:var(--g);border-radius:5px;transform:scaleY(.16);transform-origin:bottom}
 .toca .on i{animation:o 1s ease-in-out infinite alternate}.on i:nth-child(2){animation-delay:-.7s!important}.on i:nth-child(3){animation-delay:-.35s!important}.on i:nth-child(4){animation-delay:-.9s!important}.on i:nth-child(5){animation-delay:-.5s!important}
@@ -10154,12 +10155,12 @@ let pl=null,lista=false,carta=null,flujo=null,bucle=0,espera=0,modo='yt';
 function ver(v){V.forEach(x=>$(x).hidden=x!==v);$('cielo').style.display=v==='ini'||v==='num'?'':'none'}
 window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,origin:location.origin},events:{onReady:()=>{lista=true;if(carta&&modo==='yt')suena()},onStateChange:e=>estado(e.data),onError:()=>respaldo()}})};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{};document.head.append(s)}
-function estado(e){const t=e===1;$('son').classList.toggle('toca',t);if(t){clearTimeout(espera);aviso()}$('pp').textContent=(t||e===3)?'Parar':'Seguir'}
+function estado(e){if(modo==='sp')return;const t=e===1;$('son').classList.toggle('toca',t);if(t){clearTimeout(espera);aviso()}$('pp').textContent=(t||e===3)?'Parar':'Seguir'}
 function aviso(t){$('aviso').textContent=t||'Que nadie más vea la pantalla.'}
-function suena(){pl.loadVideoById(C[carta].y);clearTimeout(espera);espera=setTimeout(()=>{if(!$('son').hidden&&modo==='yt')aviso('Toca el play del vídeo para que empiece.')},4000)}
+function suena(){pl.loadVideoById(C[carta].y);clearTimeout(espera);espera=setTimeout(()=>{if($('son').hidden||modo!=='yt')return;if(pl.getPlayerState()!==3){aviso('Toca el play del vídeo para que empiece.');return}aviso('Cargando la canción...');espera=setTimeout(()=>{if(!$('son').hidden&&modo==='yt'&&pl.getPlayerState()===3&&C[carta].s)respaldo()},9000)},4000)}
 function respaldo(){const c=C[carta];if(!c)return;clearTimeout(espera);if(!c.s){aviso('Este vídeo no está disponible ahora mismo.');return}
- modo='sp';$('pp').hidden=$('re').hidden=true;$('vid').querySelectorAll('.sp').forEach(x=>x.remove());const f=document.createElement('iframe');f.className='sp';f.allow='autoplay; encrypted-media';f.title='Reproductor de Spotify';f.src='https://open.spotify.com/embed/track/'+c.s;$('vid').append(f);aviso('Toca el play del reproductor.')}
-function pon(k){carta=k;modo='yt';const c=C[k],[n,b]=RETO[c.c];para();$('reto').textContent=n;$('son').style.background=b;aviso();$('pp').hidden=$('re').hidden=false;$('pp').textContent='Parar';$('vid').querySelectorAll('.sp').forEach(x=>x.remove());
+ modo='sp';try{pl&&pl.stopVideo&&pl.stopVideo()}catch(e){}$('vid').classList.add('s');$('pp').hidden=$('re').hidden=true;$('vid').querySelectorAll('.sp').forEach(x=>x.remove());const f=document.createElement('iframe');f.className='sp';f.allow='autoplay; encrypted-media';f.title='Reproductor de Spotify';f.src='https://open.spotify.com/embed/track/'+c.s;$('vid').append(f);aviso('Toca el play del reproductor.')}
+function pon(k){carta=k;modo='yt';$('vid').classList.remove('s');const c=C[k],[n,b]=RETO[c.c];para();$('reto').textContent=n;$('son').style.background=b;aviso();$('pp').hidden=$('re').hidden=false;$('pp').textContent='Parar';$('vid').querySelectorAll('.sp').forEach(x=>x.remove());
  $('sp').href=c.s?'https://open.spotify.com/track/'+c.s:'https://youtu.be/'+c.y;$('sp').textContent=c.s?'¿No suena? Ábrela en Spotify':'¿No suena? Ábrela en YouTube';ver('son');navigator.vibrate&&navigator.vibrate(60);
  if(!c.y)respaldo();else if(lista)suena();else espera=setTimeout(()=>{if(!lista)respaldo()},6000)}
 function para(){cancelAnimationFrame(bucle);bucle=0;if(flujo){flujo.getTracks().forEach(t=>t.stop());flujo=null}}
