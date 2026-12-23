@@ -29,8 +29,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;
 .vid.s>#yt{visibility:hidden}
 .on{display:flex;align-items:flex-end;justify-content:center;gap:7px;height:64px}
 .on i{width:9px;height:100%;background:var(--g);border-radius:5px;transform:scaleY(.16);transform-origin:bottom}
-.toca .on i{animation:o 1s ease-in-out infinite alternate}.on i:nth-child(2){animation-delay:-.7s!important}.on i:nth-child(3){animation-delay:-.35s!important}.on i:nth-child(4){animation-delay:-.9s!important}.on i:nth-child(5){animation-delay:-.5s!important}
-@keyframes o{to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.toca .on i{animation:none;transform:scaleY(.6)}}
+.toca .on i,.on.m i{animation:o 1s ease-in-out infinite alternate}.on i:nth-child(2){animation-delay:-.7s!important}.on i:nth-child(3){animation-delay:-.35s!important}.on i:nth-child(4){animation-delay:-.9s!important}.on i:nth-child(5){animation-delay:-.5s!important}
+@keyframes o{to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.toca .on i,.on.m i{animation:none;transform:scaleY(.6)}}
 .bt{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}.bt>button:not(.t){width:min(100%,340px)}
 #num{justify-content:center;gap:20px}label{font:700 27px/1.15 Al,serif;color:var(--g)}
 input{font:700 44px/1 Al,serif;width:150px;height:76px;text-align:center;border:0;border-bottom:4px solid var(--g);background:none;color:#fff;border-radius:0}
@@ -81,7 +81,7 @@ body[data-c] #cielo{opacity:.35}
 .gr{width:min(40vw,150px);height:min(40vw,150px)}.fl{width:92px;height:44px;animation:fl 1.1s ease-in-out infinite alternate}@keyframes fl{to{transform:translateX(16px)}}
 .gd{font:700 34px/1.12 Al,serif;color:var(--g);text-wrap:balance}
 .pr{padding:4px 22px 14px;display:flex;flex-direction:column;align-items:center;gap:10px}.pr svg{width:50px;height:50px}.pr .q{font:700 25px/1.2 Al,serif;color:#fff;text-wrap:balance}.pr .re{font-size:20px}.pr .re b{font-size:22px}
-#jv .vid{margin:0 auto;height:200px;aspect-ratio:auto;width:min(100%,400px)}#jv .ct{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}#jv p{font-size:16px;padding:7px 18px 0;min-height:30px}
+#jv .vid{margin:0 auto;height:200px;aspect-ratio:auto;width:min(100%,400px)}#jc .ct{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}#jc p{font-size:16px;padding:7px 18px 0;min-height:30px}
 .do{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,400px)}.do button{padding:0 12px}.an1{width:min(100%,400px);line-height:1.15;padding:8px 18px!important}
 .li{list-style:none;padding:0;width:100%;text-align:left}.li li{display:flex;gap:14px;align-items:baseline;padding:7px 0;line-height:1.2}.li li b{font:700 22px/1 Al,serif;width:2.6em;flex:none;color:var(--g)}
 .li li.nu{animation:nu .6s ease-out}.li li.nu span::after{content:" (nueva)"}@keyframes nu{from{transform:translateX(-24px);opacity:0}}
@@ -97,29 +97,42 @@ body.txt #cielo{opacity:.3}body[data-c] #cielo{opacity:.16!important}
 .op{font:500 18px/1.3 Sa,sans-serif;color:var(--w)}.op b{font:700 20px/1.2 Sa,sans-serif}
 .jug input:focus-visible{outline:none}.jug li:focus-within{border-color:#fff}
 .esc::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,9,44,.1),rgba(16,9,44,.62));z-index:0}.esc{position:relative}.esc>*{position:relative;z-index:1}
-.cu{gap:12px}.lleno .cu{gap:16px}.fin .cu,.roba .cu,.colr .cu{padding-top:18px}.peli .cu .t{min-height:44px;margin-top:-4px}
-/* fin */
+.cu{gap:12px}.lleno .cu{gap:16px}.fin .cu,.colr .cu{padding-top:18px}.peli .cu .t{min-height:44px;margin-top:-4px}
+.atr{align-self:flex-start;flex:none;padding:0 14px 0 0!important;text-decoration:none!important;font-size:18px!important;gap:9px;z-index:3;width:auto!important}
+.atr::before{content:"";width:11px;height:11px;border-left:3px solid;border-bottom:3px solid;transform:rotate(45deg);margin-left:4px}
+#pre,#mar,#reg,#num,#son{padding-top:calc(6px + env(safe-area-inset-top))}#pre,#mar,#reg{gap:14px}#num .atr{margin-bottom:auto}#num #nv{margin-bottom:auto}
+#esc .atr{position:absolute;top:calc(6px + env(safe-area-inset-top));left:18px}#esc .ar{top:calc(62px + env(safe-area-inset-top))}
+.top{display:grid;grid-template-columns:1fr auto 1fr}.top>:first-child{justify-self:start}.top>:last-child{justify-self:end}
+#arr{order:1}#jv{order:2}#jc{order:3}#abj{order:4}.ab2{display:none}
+.tapa #jc{order:2}.tapa #abj{order:3;min-height:calc(100dvh - 232px - env(safe-area-inset-top));justify-content:flex-start}.tapa #jv{order:4}.tapa .ab2{display:block;text-align:center;font-size:16px;padding:16px 22px 45vh}
+.tapa .t2{padding-top:8px}.on.m{height:44px;margin:4px 0 0}.on.m i{width:8px}
+.ds{list-style:none;padding:0;width:100%;text-align:left}.ds li{display:flex;align-items:center;gap:12px;min-height:54px;border-bottom:1.5px solid rgba(243,210,124,.35);font-size:19px}.ds li>span:first-child{flex:1;min-width:0}.ds small{display:block;font-size:15.5px;line-height:1.2;opacity:.92}
+.nd{display:inline-flex;align-items:center;gap:5px;font-weight:700}.nd svg{width:24px;height:24px}.nd.z{opacity:.45}
+.ds button{min-height:44px;padding:0 20px;font-size:17px;min-width:92px}
+.dw{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:17px;margin-top:5px}
+.dw>span{display:inline-flex;align-items:center;gap:5px}.cu h3.s{font-size:22px;align-self:flex-start;margin-top:4px}
+.ud{display:flex!important;align-items:center;justify-content:center;gap:8px;width:min(100%,400px);min-height:50px!important;font-size:17px!important;padding:6px 14px!important}.ud svg{width:24px;height:24px;flex:none}
 </style></head><body>
 <svg id="cielo" aria-hidden="true"></svg>
 <main id="ini"><h1><svg class="lg" viewBox="-32 -32 64 64" role="img" aria-label="Érase una canción"><circle r="31" fill="none" stroke="#f3d27c" stroke-width=".9"/><circle r="29.4" fill="none" stroke="#f3d27c" stroke-width=".35"/><circle r="19.4" fill="none" stroke="#f3d27c" stroke-width=".35"/><path id="sa" d="M-21.6 0A21.6 21.6 0 0 1 21.6 0" fill="none"/><path id="sb" d="M-26.6 0A26.6 26.6 0 0 0 26.6 0" fill="none"/><text font-family="Al" font-weight="700" fill="#f3d27c" text-anchor="middle" font-size="7.8" letter-spacing=".6"><textPath href="#sa" startOffset="50%">Érase</textPath></text><text font-family="Al" font-weight="700" fill="#f3d27c" text-anchor="middle" font-size="7.6" letter-spacing=".5"><textPath href="#sb" startOffset="50%">una canción</textPath></text><path d="M-24.16 -5.10L-23.69 -4.04L-22.55 -3.92L-23.40 -3.15L-23.16 -2.02L-24.16 -2.60L-25.16 -2.02L-24.92 -3.15L-25.78 -3.92L-24.63 -4.04Z" fill="#f3d27c" stroke="#f3d27c" stroke-width="0.374" stroke-linejoin="round"/><path d="M24.16 -5.10L24.63 -4.04L25.78 -3.92L24.92 -3.15L25.16 -2.02L24.16 -2.60L23.16 -2.02L23.40 -3.15L22.55 -3.92L23.69 -4.04Z" fill="#f3d27c" stroke="#f3d27c" stroke-width="0.374" stroke-linejoin="round"/><path transform="translate(-21.13 -12.20) scale(1.500)" d="M0-1Q0.12-0.12 1 0 0.12 0.12 0 1-0.12 0.12-1 0-0.12-0.12 0-1Z" fill="#f3d27c" opacity="1"/><path transform="translate(-16.01 -18.41) scale(1.500)" d="M0-1Q0.12-0.12 1 0 0.12 0.12 0 1-0.12 0.12-1 0-0.12-0.12 0-1Z" fill="#f3d27c" opacity="1"/><path transform="translate(21.13 -12.20) scale(1.500)" d="M0-1Q0.12-0.12 1 0 0.12 0.12 0 1-0.12 0.12-1 0-0.12-0.12 0-1Z" fill="#f3d27c" opacity="1"/><path transform="translate(16.01 -18.41) scale(1.500)" d="M0-1Q0.12-0.12 1 0 0.12 0.12 0 1-0.12 0.12-1 0-0.12-0.12 0-1Z" fill="#f3d27c" opacity="1"/><g transform="scale(.86) translate(.8 -.4)"><path d="M6.5-15.8A16.4 16.4 0 1 0 15.6 6.2 13.6 13.6 0 1 1 6.5-15.8Z" fill="#f3d27c"/><ellipse cx="1.2" cy="5.6" rx="3.9" ry="2.85" transform="rotate(-22 1.2 5.6)" fill="#f3d27c"/><path d="M4.3 5V-8.6" stroke="#f3d27c" stroke-width="1.35" stroke-linecap="round"/><path d="M4.3-9.2C5-4.6 11.2-4.4 9.8 2.4 9-1.4 6.8-2.4 4.3-2.9Z" fill="#f3d27c"/><path d="M13.82 -10.66L14.13 -9.27L15.49 -8.84L14.26 -8.11L14.27 -6.69L13.20 -7.63L11.85 -7.18L12.42 -8.49L11.57 -9.63L12.99 -9.50Z" fill="#f3d27c" stroke="#f3d27c" stroke-width="0.462" stroke-linejoin="round"/><path transform="translate(16.80 -1.60) scale(1.700)" d="M0-1Q0.12-0.12 1 0 0.12 0.12 0 1-0.12 0.12-1 0-0.12-0.12 0-1Z" fill="#f3d27c" opacity="1"/></g></svg></h1><div class="men"><button id="seg" hidden>Seguir la partida</button><button id="nue">Jugar</button><button class="t" id="com">Cómo se juega</button><button class="t" id="go">Tengo las cartas en papel</button></div></main>
-<main id="esc" hidden><video id="cam" playsinline muted></video><div class="marco"></div><p class="ar">Apunta al código de la carta</p>
+<main id="esc" hidden><button class="t atr" data-atr>Atrás</button><video id="cam" playsinline muted></video><div class="marco"></div><p class="ar">Apunta al código de la carta</p>
 <div class="ab"><p id="msg" role="status"></p><button class="t" id="an">Escribir el número de la carta</button></div></main>
-<main id="num" hidden><label for="n">¿Qué número tiene la carta?</label><input id="n" inputmode="numeric" maxlength="3" autocomplete="off"><p id="nm" role="status">Está abajo a la derecha.</p><button id="nk">Poner canción</button><button class="t" id="nv">Volver a la cámara</button></main>
-<main id="son" hidden><div><p id="reto">¿De qué película es?</p><p id="aviso" role="status"></p></div><div class="on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<main id="num" hidden><button class="t atr" data-atr>Atrás</button><label for="n">¿Qué número tiene la carta?</label><input id="n" inputmode="numeric" maxlength="3" autocomplete="off"><p id="nm" role="status">Está abajo a la derecha.</p><button id="nk">Poner canción</button><button class="t" id="nv">Volver a la cámara</button></main>
+<main id="son" hidden><button class="t atr" data-atr>Atrás</button><div><p id="reto">¿De qué película es?</p><p id="aviso" role="status"></p></div><div class="on" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="vid" id="vid"><div id="yt"></div></div>
 <div class="bt"><button id="pp">Parar</button><button class="t" id="re">Desde el principio</button><button id="ot">Otra carta</button><a class="lk" id="sp" target="_blank" rel="noopener">¿No suena? Ábrela en Spotify</a></div></main>
-<main id="pre" hidden><div class="cab"><h2>¿Quiénes jugáis?</h2></div><p>Poned los nombres en orden: el siguiente es siempre quien está sentado a la derecha.</p><ul class="jug" id="jugs"></ul><button class="t" id="mas" style="width:auto;align-self:flex-start;padding-left:0">Añadir jugador</button>
+<main id="pre" hidden><button class="t atr" data-atr>Atrás</button><h2>¿Quiénes jugáis?</h2><p>Poned los nombres en orden: el siguiente es siempre quien está sentado a la derecha.</p><ul class="jug" id="jugs"></ul><button class="t" id="mas" style="width:auto;align-self:flex-start;padding-left:0">Añadir jugador</button>
 <fieldset><legend>Partida</legend><label class="op"><input type="radio" name="lar" value="n" checked><span><b>Normal</b><small>2 azules, 2 rojas, 2 verdes y 4 amarillas</small></span></label><label class="op"><input type="radio" name="lar" value="c"><span><b>Corta</b><small>1 azul, 1 roja, 1 verde y 2 amarillas</small></span></label></fieldset>
 <fieldset><legend>Canciones</legend><label class="op"><input type="checkbox" id="bar" checked><span><b>Incluir Barbie</b><small>15 canciones más</small></span></label></fieldset>
-<div class="pie"><button id="emp">Empezar</button><button class="t" data-ini>Volver</button></div></main>
-<main id="jg" hidden><div class="top"><button class="t" id="vma">Marcador</button><button class="t" id="des">Deshacer</button></div><div id="arr"></div><div id="jv" hidden><div class="vid" id="vid2"><div id="yt2"></div></div><p id="av2" role="status"></p><div class="ct"><button class="t" id="pp2">Parar</button><button class="t" id="re2">Desde el principio</button></div></div><div class="cu" id="abj"></div></main>
-<main id="mar" hidden><h2>Marcador</h2><ul class="mk" id="mks"></ul><div class="pie"><button id="vju">Volver al juego</button><button class="t" id="com2">Cómo se juega</button><button class="t" id="bor">Borrar la partida</button></div></main>
-<main id="reg" hidden><h2>Cómo se juega</h2><p>Gana quien consiga antes 2 azules, 2 rojas, 2 verdes y, al final, 4 amarillas. Basta con un móvil.</p>
-<div><h3>En tu turno</h3><ol><li>Elige color y pasa el móvil a quien tengas a tu derecha.</li><li>Esa persona pone la canción sin enseñarte la pantalla. Di de qué película es.</li><li>Si aciertas, te hace la pregunta de tu color.</li><li>Si también la aciertas, te llevas el punto y la película entra en tu línea del tiempo.</li></ol><p>Después le toca a quien tiene el móvil.</p></div>
+<div class="pie"><button id="emp">Empezar</button></div></main>
+<main id="jg" hidden><div class="top"><button class="t" id="sal">Salir</button><button class="t" id="vma">Marcador</button><button class="t" id="des">Deshacer</button></div><div id="arr"></div><div id="jv" hidden><p class="ab2">Aquí debajo está el vídeo. No bajes, que sale la película.</p><div class="vid" id="vid2"><div id="yt2"></div></div></div><div id="jc" hidden><p id="av2" role="status"></p><div class="ct"><button class="t" id="pp2">Parar</button><button class="t" id="re2">Desde el principio</button></div></div><div class="cu" id="abj"></div></main>
+<main id="mar" hidden><button class="t atr" data-atr>Atrás</button><h2>Marcador</h2><ul class="mk" id="mks"></ul><div class="pie"><button id="vju">Volver al juego</button><button class="t" id="com2">Cómo se juega</button><button class="t" id="bor">Borrar la partida</button></div></main>
+<main id="reg" hidden><button class="t atr" data-atr>Atrás</button><h2>Cómo se juega</h2><p>Gana quien consiga antes 2 azules, 2 rojas, 2 verdes y, al final, 4 amarillas. Basta con un móvil.</p>
+<div><h3>En tu turno</h3><ol><li>Elige color y pasa el móvil a quien tengas a tu derecha.</li><li>Esa persona pone la canción. La respuesta está tapada, así que adivináis todos. Di de qué película es.</li><li>Se destapa la respuesta. Si aciertas, te hace la pregunta de tu color sin enseñarte la pantalla.</li><li>Si también la aciertas, te llevas el punto y la película entra en tu línea del tiempo.</li></ol><p>Después le toca a quien tiene el móvil.</p></div>
 <div><h3>Los colores</h3><div class="c4"><svg viewBox="-24 -24 48 48" width="34" height="34" style="flex:none;color:#f3d27c" aria-hidden="true"><rect x="-7" y="-20" width="14" height="24" rx="7" fill="currentColor"/><path d="M-13-6v3a13 13 0 0 0 26 0v-3M0 10v9M-9 19h18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><p><b>Azul, quién.</b> Una pregunta sobre los personajes.</p></div><div class="c4"><svg viewBox="-24 -24 48 48" width="34" height="34" style="flex:none;color:#f3d27c" aria-hidden="true"><path d="M-21-19h42" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M-19-16h17c0 13-5 21-12 24 2 4 2 8 1 11h-6zM19-16h-17c0 13 5 21 12 24-2 4-2 8-1 11h6z" fill="currentColor"/></svg><p><b>Rojo, qué pasa.</b> Una pregunta sobre lo que pasa en la película.</p></div><div class="c4"><svg viewBox="-24 -24 48 48" width="34" height="34" style="flex:none;color:#f3d27c" aria-hidden="true"><path d="M-9 12V-16l21-5v28" fill="none" stroke="currentColor" stroke-width="3"/><path d="M-9-16l21-5v6l-21 5z" fill="currentColor"/><ellipse cx="-14" cy="13" rx="6.6" ry="5" transform="rotate(-18 -14 13)" fill="currentColor"/><ellipse cx="7" cy="8" rx="6.6" ry="5" transform="rotate(-18 7 8)" fill="currentColor"/></svg><p><b>Verde, canta.</b> Canta la canción con la música parada. Los demás hacen de jurado. Si la canción no tiene letra, el punto es tuyo.</p></div><div class="c4"><svg viewBox="-24 -24 48 48" width="34" height="34" style="flex:none;color:#f3d27c" aria-hidden="true"><path d="M-13-20h26M-13 20h26" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M-10-18c0 11 7 13 7 18s-7 7-7 18h20c0-11-7-13-7-18s7-7 7-18z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M-6-8h12c-2 4-5 5-6 8-1-3-4-4-6-8zM-8 17c1-5 5-6 8-8 3 2 7 3 8 8z" fill="currentColor"/></svg><p><b>Amarillo, cuándo.</b> Señala en qué hueco de tu línea del tiempo va la película. Las amarillas son siempre las últimas. Si dos son del mismo año, da igual el orden.</p></div></div>
-<div><h3>Los deseos</h3><p>Empiezas con uno, y ganas otro si dices también el título de la canción.</p><ul style="padding-left:1.2em"><li><b>Robar:</b> si alguien falla la película, gasta un deseo y dila tú. Quien tiene el móvil no puede, porque ve la respuesta.</li><li><b>Cambiar:</b> si no te sabes la pregunta, gasta un deseo y pasa a otro color que te falte.</li></ul></div>
+<div><h3>Los deseos</h3><p>Empiezas con uno, y ganas otro si dices también el título de la canción.</p><ul style="padding-left:1.2em"><li><b>Robar:</b> ¿crees que va a fallar? Di «uso un deseo» antes de destapar la respuesta, toca «Robar» al lado de tu nombre y di tu película. Si falla y tú aciertas, juegas tú la canción con el color que te falte. Si acierta, pierdes el deseo.</li><li><b>Cambiar:</b> si no te sabes la pregunta, toca «Usar un deseo» y pasa a otro color que te falte.</li></ul></div>
 <div><h3>La partida se guarda sola</h3><p>Se queda en este móvil y se borra a las 24 horas, o cuando tú la borres.</p></div>
-<div class="pie"><button id="vre">Volver</button></div></main>
+<div class="pie"><button data-atr>Volver</button></div></main>
 <script>(function webpackUniversalModuleDefinition(root, factory) {
 	if(typeof exports === 'object' && typeof module === 'object')
 		module.exports = factory();
@@ -10229,9 +10242,14 @@ const I={"a":"<rect x=\"-7\" y=\"-20\" width=\"14\" height=\"24\" rx=\"7\" fill=
 const $=i=>document.getElementById(i),V=['ini','esc','num','son','pre','jg','mar','reg'];
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ids={};for(const k in C){const c=C[k];if(c.y)ids[c.y]=k;if(c.s)ids[c.s]=k;if(c.q)ids[c.q]=k}
-let vista='ini';
+let vista='ini',hist=false,mudo=false;
+/* el gesto de volver del móvil hace lo mismo que el botón Atrás */
+function rastro(){if(vista!=='ini'&&!hist){hist=true;try{history.pushState({e:1},'')}catch(e){}}else if(vista==='ini'&&hist){hist=false;mudo=true;try{history.back()}catch(e){}}}
+addEventListener('popstate',()=>{if(mudo){mudo=false;return}hist=false;if(vista!=='ini')atras()});
+function atras(){if(vista==='num'||vista==='son'){camara();return}if(vista==='mar'&&S){pinta();return}if(vista==='reg'&&deReg==='mar'&&S){marcador();return}
+ para();E.calla();if(vista==='jg')M.para();inicio()}
 {let s='',r=7;const f=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<70;i++){const z=f();s+=`<circle cx="${f()*100}%" cy="${f()*100}%" r="${z>.85?2.4:1.1}" fill="currentColor" opacity="${.25+z*.5}"/>`}$('cielo').innerHTML=s}
-function ver(v){vista=v;V.forEach(x=>$(x).hidden=x!==v);$('cielo').style.display=v==='esc'?'none':'';document.body.classList.toggle('txt',v!=='ini');if(v!=='jg')delete document.body.dataset.c;$(v).scrollTop=0}
+function ver(v){vista=v;V.forEach(x=>$(x).hidden=x!==v);$('cielo').style.display=v==='esc'?'none':'';document.body.classList.toggle('txt',v!=='ini');if(v!=='jg')delete document.body.dataset.c;$(v).scrollTop=0;rastro()}
 
 /* ---------- reproductor: uno para el escáner y otro para la partida ---------- */
 class Rep{
@@ -10240,7 +10258,7 @@ class Rep{
  prep(){if(this.pl||!Rep.api)return;this.pl=new YT.Player(this.yt,{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,origin:location.origin},events:{onReady:()=>{this.lista=true;if(this.k&&this.modo==='yt')this.suena()},onStateChange:e=>this.estado(e.data),onError:()=>this.respaldo()}})}
  estado(e){if(this.modo==='sp'||!this.k)return;const t=e===1;this.on&&this.on(t);if(t){clearTimeout(this.esp);this.aviso()}$(this.pp).textContent=(t||e===3)?'Parar':'Seguir'}
  aviso(t){$(this.av).textContent=t||this.txt()}
- suena(){this.pl.loadVideoById(C[this.k].y);clearTimeout(this.esp);this.esp=setTimeout(()=>{if(!this.k||this.modo!=='yt')return;const e=this.pl.getPlayerState();if(e===1||e===2)return;if(e!==3){this.aviso('Toca el play del vídeo para que empiece.');return}this.aviso('Cargando la canción...');this.esp=setTimeout(()=>{if(this.k&&this.modo==='yt'&&this.pl.getPlayerState()===3&&C[this.k].s)this.respaldo()},9000)},4000)}
+ suena(){this.pl.loadVideoById(C[this.k].y);clearTimeout(this.esp);this.esp=setTimeout(()=>{if(!this.k||this.modo!=='yt')return;const e=this.pl.getPlayerState();if(e===1||e===2)return;if(e!==3){this.aviso(this.play||'Toca el play del vídeo para que empiece.');return}this.aviso('Cargando la canción...');this.esp=setTimeout(()=>{if(this.k&&this.modo==='yt'&&this.pl.getPlayerState()===3&&C[this.k].s)this.respaldo()},9000)},4000)}
  respaldo(){const c=C[this.k];if(!c)return;clearTimeout(this.esp);if(!c.s){this.aviso(this.sin||'Este vídeo no está disponible ahora mismo.');return}
   this.modo='sp';try{this.pl&&this.pl.stopVideo&&this.pl.stopVideo()}catch(e){}$(this.vid).classList.add('s');this.on&&this.on(false);$(this.pp).hidden=$(this.re).hidden=true;this.quita();const f=document.createElement('iframe');f.className='sp';f.allow='autoplay; encrypted-media';f.title='Reproductor de Spotify';f.src='https://open.spotify.com/embed/track/'+c.s;$(this.vid).append(f);this.aviso('Toca el play del reproductor.')}
  quita(){$(this.vid).querySelectorAll('.sp').forEach(x=>x.remove())}
@@ -10253,7 +10271,7 @@ class Rep{
 }
 Rep.t=[];Rep.api=false;
 const E=new Rep({yt:'yt',vid:'vid',pp:'pp',re:'re',av:'aviso',txt:()=>'Que nadie más vea la pantalla.',on:t=>$('son').classList.toggle('toca',t)});
-const M=new Rep({yt:'yt2',vid:'vid2',pp:'pp2',re:'re2',av:'av2',txt:()=>S?`Que ${S.pl[S.j].n} no vea la pantalla.`:'',sin:'Este vídeo no está disponible. Saca otra canción.'});
+const M=new Rep({yt:'yt2',vid:'vid2',pp:'pp2',re:'re2',av:'av2',txt:()=>!S?'':S.f==='tapa'?'Suena para todos. Que nadie baje la pantalla.':S.f==='preg'?`Que ${S.pl[S.j].n} no vea la pantalla.`:'',play:'No ha empezado sola. Baja y toca el play del vídeo.',sin:'Este vídeo no está disponible. Saca otra canción.'});
 window.onYouTubeIframeAPIReady=()=>{Rep.api=true;Rep.t.forEach(r=>{if(r.k||r.quiere)r.prep()})};
 const quiere=r=>{r.quiere=true;r.prep()};
 {const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
@@ -10273,14 +10291,14 @@ $('go').onclick=camara;$('ot').onclick=camara;$('nv').onclick=camara;
 $('an').onclick=()=>{para();ver('num');$('n').value='';$('nm').textContent='Está abajo a la derecha.';$('n').focus()};
 $('nk').onclick=()=>{const k=String(+$('n').value);C[k]?($('n').blur(),pon(k)):$('nm').textContent='Esa carta no existe. Van de la 1 a la 165.'};
 $('n').onkeydown=e=>{if(e.key==='Enter')$('nk').click()};
-document.querySelectorAll('[data-ini]').forEach(b=>b.onclick=()=>inicio());
+document.querySelectorAll('[data-atr]').forEach(b=>b.onclick=atras);$('sal').onclick=atras;
 
 /* ---------- partida ---------- */
 const DIA=864e5,LL='erase-partida';
 const COL={a:['Quién','azul'],r:['Qué pasa','rojo'],v:['Canta','verde'],o:['Cuándo','amarillo']};
 const DES={a:'Una pregunta sobre los personajes',r:'Una pregunta sobre lo que pasa',v:'Cantas la canción sin música',o:'La colocas en tu línea del tiempo'};
 let S=null,H=[],hueco=null,luz=null;
-function lee24(){try{const g=JSON.parse(localStorage.getItem(LL));if(!g)return null;if(Date.now()-g.t>DIA||!g.S||!g.S.pl){localStorage.removeItem(LL);return null}return g}catch(e){return null}}
+function lee24(){try{const g=JSON.parse(localStorage.getItem(LL));if(!g)return null;if(Date.now()-g.t>DIA||!g.S||!g.S.pl){localStorage.removeItem(LL);return null}if(!g.S.rob){g.H=[];g.S.rob=[];if(g.S.f==='roba'){g.S.f='fin';g.S.res='no'}}return g}catch(e){return null}}
 function guarda(){try{localStorage.setItem(LL,JSON.stringify({t:Date.now(),S,H}))}catch(e){}}
 function borra(){S=null;H=[];try{localStorage.removeItem(LL)}catch(e){}}
 const baraja=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -10293,21 +10311,23 @@ function saca(){const mia=new Set(S.pl[S.j].c.map(k=>F[k].p));
  if(!S.mazo.length){const u=new Set(S.pl.flatMap(p=>p.c));S.mazo=baraja(todas().filter(k=>!u.has(k)&&k!==S.k))}
  let i=S.q==='o'?S.mazo.findIndex(k=>!mia.has(F[k].p)):0;if(i<0)i=0;S.k=S.mazo.splice(i,1)[0];
  const n=S.mazo[0];if(n)new Image().src=`esc/${n}.svg`}
-function nueva(nom,lar,bar){H=[];S={pl:nom.map(n=>({n,a:0,r:0,v:0,o:0,d:1,c:[]})),meta:lar==='c'?{a:1,r:1,v:1,o:2}:{a:2,r:2,v:2,o:4},lar,bar,mazo:[],i:0,j:0,f:'elige',k:null,q:null,no:[],res:null};S.mazo=baraja(todas())}
+function nueva(nom,lar,bar){H=[];S={pl:nom.map(n=>({n,a:0,r:0,v:0,o:0,d:1,c:[]})),meta:lar==='c'?{a:1,r:1,v:1,o:2}:{a:2,r:2,v:2,o:4},lar,bar,mazo:[],i:0,j:0,f:'elige',k:null,q:null,rob:[],res:null};S.mazo=baraja(todas())}
 /* cada paso guarda una copia para poder deshacer */
 function paso(fn){H.push(JSON.stringify(S));if(H.length>12)H.shift();hueco=null;fn();guarda();pinta()}
 const ord=l=>l.slice().sort((x,y)=>F[x].y-F[y].y);
 function gana(){const p=S.pl[S.j];p[S.q]++;p.c.push(S.k);p.c=ord(p.c);if('arvo'.split('').every(c=>falta(S.j,c)<=0)){S.f='gana'}else{S.f='fin';S.res='si'}}
-const nadie=()=>{const l=ladrones();if(l.length)S.f='roba';else{S.f='fin';S.res='no'}};
-const ladrones=()=>S.pl.map((p,i)=>i).filter(i=>i!==S.i&&i!==der()&&S.pl[i].d>0&&!S.no.includes(i));
+/* si roba quien tiene el móvil, se lo pasa a quien jugaba para que le pregunte */
+function pregunta(){S.f=S.q==='o'?'linea':S.j===der()?'pasa2':'preg'}
 const A={
- color:c=>paso(()=>{S.q=c;S.j=S.i;S.no=[];S.res=null;saca();S.f='pasa'}),
- oir:()=>{paso(()=>{S.f='peli'});M.pon(S.k)},
- otra:()=>{paso(saca);M.pon(S.k)},
- peli:x=>paso(()=>{if(x==='no'){nadie();return}if(x==='tit')S.pl[S.j].d++;
-  const q=puede(S.j);if(S.j!==S.i){if(q.length>1){S.f='colr';return}S.q=q[0]}S.f=S.q==='o'?'linea':'preg'}),
- roba:i=>paso(()=>{if(i==='x'){S.f='fin';S.res='no';return}S.j=+i;S.pl[S.j].d--;S.no.push(S.j);S.f='peli'}),
- colr:c=>paso(()=>{S.q=c;S.f='preg'}),
+ color:c=>paso(()=>{S.q=c;S.j=S.i;S.rob=[];S.res=null;saca();S.f='pasa'}),
+ oir:()=>{paso(()=>{S.f='tapa'});M.pon(S.k)},
+ deseo:i=>paso(()=>{S.pl[+i].d--;S.rob.push(+i)}),
+ ver:()=>paso(()=>{S.f='peli';S.j=S.i}),
+ otra:()=>{paso(()=>{S.rob.forEach(i=>S.pl[i].d++);S.rob=[];saca()});M.pon(S.k)},
+ peli:x=>paso(()=>{if(x==='no'){if(S.rob.length)S.j=S.rob.shift();else{S.f='fin';S.res='no'}return}if(x==='tit')S.pl[S.j].d++;
+  const q=puede(S.j);if(S.j!==S.i){if(q.length>1){S.f='colr';return}S.q=q[0]}pregunta()}),
+ colr:c=>paso(()=>{S.q=c;pregunta()}),
+ lista:()=>paso(()=>{S.f='preg'}),
  cambia:c=>paso(()=>{S.pl[S.j].d--;S.q=c}),
  preg:x=>paso(()=>{if(x==='si')gana();else{S.f='fin';S.res='pre'}}),
  hueco:i=>{hueco=+i;const y=$('jg').scrollTop;pinta(true);$('jg').scrollTop=y},
@@ -10321,6 +10341,7 @@ const luna='<svg viewBox="-18 -18 36 36" aria-hidden="true">'+I.luna+'</svg>';
 const ptos=(p,c)=>`<span class="hu" aria-label="${S.pl[p][c]} de ${S.meta[c]}">${Array.from({length:S.meta[c]},(_,i)=>`<i class="${i<S.pl[p][c]?'x':''}"></i>`).join('')}</span>`;
 const fichas=p=>`<div class="fi" role="img" aria-label="${['a','r','v','o'].map(c=>S.pl[p][c]+' de '+S.meta[c]+' '+COL[c][1]).join(', ')}, ${S.pl[p].d} deseos">${['a','r','v','o'].map(c=>Array.from({length:S.meta[c]},(_,i)=>`<i class="${c} ${i<S.pl[p][c]?'x':''}">${ic(c)}</i>`).join('')).join('')}<span class="d">${luna}${S.pl[p].d}</span></div>`;
 const lista=(p,nu)=>`<ul class="li">${S.pl[p].c.map(k=>`<li class="${k===nu?'nu':''}"><b>${F[k].y}</b><span>${h(F[k].p)}</span></li>`).join('')}</ul>`;
+const nd=p=>`<span class="nd ${S.pl[p].d?'':'z'}" aria-label="${des(S.pl[p].d)}">${luna}${S.pl[p].d}</span>`;
 const des=n=>n===1?'1 deseo':n+' deseos';
 const bt=(a,v,t,c='',x='')=>`<button class="${c}" data-a="${a}" data-v="${v}" ${x}>${t}</button>`;
 const cab=(g,an,sub='')=>`<div class="esc ${g?'g':''}" style="background-image:url(esc/${S.k}.svg)">${an?`<span class="an">${F[S.k].y}</span>`:''}<h2 tabindex="-1">${h(F[S.k].p)}</h2><p>${sub||'Título: '+h(F[S.k].s)}</p></div>`;
@@ -10329,32 +10350,36 @@ function pinta(quieto){
  const J=S.pl[S.j].n,D=S.pl[der()].n,n=h(J),d=h(D),f=S.f;let a='',b='',col='',vid=false,lleno=false;
  if(f==='elige'){
   const t=tres(S.i);
-  a=`<div class="t2"><h2 tabindex="-1">${n}, te toca</h2><p>¿A por qué color vas? Tienes ${des(S.pl[S.i].d)}.</p></div><div class="ban">${['a','r','v','o'].map(c=>{const ok=c==='o'?!t.length:t.includes(c);return bt('color',c,`${ic(c)}<span><b>${COL[c][0]}</b>${!ok?(c==='o'?'Cuando tengas los demás':'Completo'):DES[c]}</span>${ptos(S.i,c)}`,c,ok?'':'disabled')}).join('')}</div>`}
+  a=`<div class="t2"><h2 tabindex="-1">${n}, te toca</h2><p>¿A por qué color vas?</p><div class="dw"><span>Deseos:</span>${S.pl.map((p,i)=>`<span>${h(p.n)} ${nd(i)}</span>`).join('')}</div></div><div class="ban">${['a','r','v','o'].map(c=>{const ok=c==='o'?!t.length:t.includes(c);return bt('color',c,`${ic(c)}<span><b>${COL[c][0]}</b>${!ok?(c==='o'?'Cuando tengas los demás':'Completo'):DES[c]}</span>${ptos(S.i,c)}`,c,ok?'':'disabled')}).join('')}</div>`}
  else if(f==='pasa'){col=S.q;lleno=true;
   b=`${ic(S.q,'gr')}<h2 class="gd" tabindex="-1">Pásale el móvil a ${d}</h2><svg class="fl" viewBox="0 0 92 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22H84M66 5l19 17-19 17"/></svg><p>Está a tu derecha. ${n} va a por ${COL[S.q][1]}.</p>${bt('oir','',`Soy ${d}, poner la canción`)}`}
- else if(f==='peli'){vid=true;a=cab();
-  b=`<p>${S.j!==S.i?`<b>${n}</b> intenta robarla. `:''}¿Acierta ${n} la película?</p><div class="do">${bt('peli','no','Falla','b2')}${bt('peli','si','Acierta')}</div>${bt('peli','tit','Acierta también el título: +1&nbsp;deseo','an1')}${S.j===S.i?bt('otra','','No suena bien, sacar otra','t'):''}`}
- else if(f==='roba'){a=cab();
-  b=`<h3>¿Alguien quiere robarla?</h3><p>${h(S.pl[S.no.length?S.no[S.no.length-1]:S.i].n)} ha fallado. No digas la película todavía. Quien robe gasta un deseo.</p>${ladrones().map(i=>bt('roba',i,`${h(S.pl[i].n)} (${des(S.pl[i].d)})`,'an1')).join('')}${bt('roba','x','Nadie la roba','t')}`}
+ else if(f==='tapa'){vid=true;
+  a=`<div class="t2"><h2 tabindex="-1">${n}, ¿de qué película es?</h2></div><div class="on m" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>`;
+  const ot=S.pl.map((p,i)=>i).filter(i=>i!==S.i);
+  b=`${bt('ver','','Destapar la respuesta','an1')}<h3 class="s">Deseos para robar</h3><ul class="ds">${ot.map(i=>{const u=S.rob.includes(i);return `<li><span>${h(S.pl[i].n)}${u?'<small>Ha gastado un deseo. Que diga su película.</small>':S.pl[i].d?'':'<small>No le quedan</small>'}</span>${nd(i)}${u||!S.pl[i].d?'':bt('deseo',i,'Robar','b2',`aria-label="${h(S.pl[i].n)} gasta un deseo para robar"`)}</li>`}).join('')}<li><span>${n}<small>Le toca</small></span>${nd(S.i)}</li></ul>${bt('otra','','No suena bien, sacar otra','t')}`}
+ else if(f==='peli'){vid=true;a=cab();const rb=S.j!==S.i;
+  b=`<p>${rb?`${h(S.pl[S.i].n)} ha fallado y <b>${n}</b> había gastado un deseo. ¿La ha acertado?`:`¿La ha acertado <b>${n}</b>?`}</p><div class="do">${bt('peli','no','Falla','b2')}${bt('peli','si','Acierta')}</div>${bt('peli','tit','Acierta también el título: +1&nbsp;deseo','an1')}`}
+ else if(f==='pasa2'){col=S.q;lleno=true;const o=h(S.pl[S.i].n);
+  b=`${ic(S.q,'gr')}<h2 class="gd" tabindex="-1">Pásale el móvil a ${o}</h2><p>${n} ha robado la canción. ${o} le hace la pregunta.</p>${bt('lista','',`Soy ${o}, ver la pregunta`)}`}
  else if(f==='colr'){a=cab();b=`<h3>${n}, ¿qué color quieres?</h3>${tres(S.j).map(c=>bt('colr',c,`${COL[c][0]} (${COL[c][1]})`,'an1')).join('')}`}
  else if(f==='preg'){col=S.q;vid=true;const c=F[S.k];
   const p=S.q==='v'?(c.l?['Canta la canción','Para la música y que la cante. Los demás decidís si vale.']:['Esta canción no tiene letra','El punto es gratis.']):c[S.q];
   a=`<div class="pr">${ic(S.q)}<h2 class="q" tabindex="-1">${h(p[0])}</h2><p class="re">${S.q==='v'?p[1]:`Respuesta: <b>${h(p[1])}</b>`}</p></div>`;
   const ot=S.pl[S.j].d>0&&(S.q!=='v'||c.l)?tres(S.j).filter(x=>x!==S.q):[];
-  b=(S.q==='v'&&!c.l?bt('preg','si','Darle el punto','an1'):`<div class="do">${bt('preg','no','Falla','b2')}${bt('preg','si','Acierta')}</div>`)+ot.map(x=>bt('cambia',x,`Cambiar a ${COL[x][1]}, gasta 1 deseo`,'t')).join('')}
+  b=(S.q==='v'&&!c.l?bt('preg','si','Darle el punto','an1'):`<div class="do">${bt('preg','no','Falla','b2')}${bt('preg','si','Acierta')}</div>`)+ot.map(x=>bt('cambia',x,`${luna}Usar un deseo: cambiar a ${COL[x][1]}`,'b2 ud')).join('')+(tres(S.j).length>1?`<p style="font-size:16px">A ${n} ${S.pl[S.j].d===1?'le queda 1 deseo':S.pl[S.j].d?`le quedan ${S.pl[S.j].d} deseos`:'no le quedan deseos'}.</p>`:'')}
  else if(f==='linea'){col='o';const l=S.pl[S.j].c,nm=h(F[S.k].p);
   const g=i=>`<li class="hc">${bt('hueco',i,hueco===i?nm:'Aquí','',`aria-pressed="${hueco===i}" aria-label="${i===0?'Antes de '+F[l[0]].y:i===l.length?'Después de '+F[l[i-1]].y:'Entre '+F[l[i-1]].y+' y '+F[l[i]].y}"`)}</li>`;
-  a=`<div class="t2"><h2 tabindex="-1">${n}, ¿dónde va ${nm}?</h2><p>Enséñale la pantalla y que toque el hueco.</p></div>`;
+  a=`<div class="t2"><h2 tabindex="-1">${n}, ¿dónde va ${nm}?</h2><p>${S.j===der()?'Toca el hueco donde va.':'Enséñale la pantalla y que toque el hueco.'}</p></div>`;
   b=`<ul class="li">${l.map((k,i)=>g(i)+`<li><b>${F[k].y}</b><span>${h(F[k].p)}</span></li>`).join('')}${g(l.length)}</ul><div class="fija">${bt('pon','','Aquí va','',hueco===null?'disabled':'')}</div>`}
  else if(f==='fin'){const si=S.res==='si';a=cab(1,1);
   const m={si:`Punto ${COL[S.q][1]} para ${n}`,no:'Nadie se lleva la carta',pre:`${n} se queda sin punto`,lin:`Ese no era su hueco`}[S.res];
-  b=`<h3>${m}</h3>${si?fichas(S.j)+lista(S.j,S.k):`<p>${S.res==='pre'?(S.q==='v'?'El jurado ha hablado.':`La respuesta era: ${h(F[S.k][S.q][1])}.`):S.res==='lin'?`Es de ${F[S.k].y}.`:'La carta se descarta.'}</p>`}<div class="fija" style="background:none">${bt('sigue','',`Siguiente: te toca, ${d}`)}</div>`}
+  b=`<h3>${m}</h3>${si?fichas(S.j)+lista(S.j,S.k):`<p>${S.res==='pre'?(S.q==='v'?'El jurado ha hablado.':`La respuesta era: ${h(F[S.k][S.q][1])}.`):S.res==='lin'?`Es de ${F[S.k].y}.`:'La carta se descarta.'}</p>`}<div class="fija" style="background:none">${bt('sigue','',S.j===der()&&S.q!=='o'&&S.res!=='no'?`Pásale el móvil a ${d}: le toca`:`Siguiente: te toca, ${d}`)}</div>`}
  else if(f==='gana'){lleno=true;
   b=`<svg class="lu" viewBox="-20 -20 40 40" width="150" height="150" aria-hidden="true">${I.luna}</svg><h2 class="gd" tabindex="-1">Gana ${n}</h2>${fichas(S.j)}${lista(S.j,S.k)}${bt('mismos','','Jugar otra vez')}${bt('inicio','','Terminar','t')}`}
  if(col)document.body.dataset.c=col;else delete document.body.dataset.c;
  document.querySelector('meta[name=theme-color]').content=col?{a:'#2352b0',r:'#b72a37',v:'#17794f',o:'#f0b234'}[col]:'#26298a';
- $('jg').className=(lleno?'lleno ':'')+f;$('arr').innerHTML=a;$('abj').innerHTML=b;$('abj').hidden=!b;$('jv').hidden=!vid;$('des').disabled=!H.length;
- if(vid){if(M.k!==S.k){M.calla();$('pp2').hidden=false;$('re2').hidden=true;$('pp2').textContent='Poner la canción';M.aviso()}else{$('re2').hidden=M.modo==='sp'}if(f==='preg'&&S.q==='v')M.para()}
+ $('jg').className=(lleno?'lleno ':'')+f;$('arr').innerHTML=a;$('abj').innerHTML=b;$('abj').hidden=!b;$('jv').hidden=$('jc').hidden=!vid;$('des').disabled=!H.length;
+ if(vid){if(M.k!==S.k){M.calla();$('pp2').hidden=false;$('re2').hidden=true;$('pp2').textContent='Poner la canción';M.aviso()}else{$('re2').hidden=M.modo==='sp';try{if([1,2].includes(M.pl.getPlayerState()))M.aviso()}catch(e){}}if(f==='preg'&&S.q==='v')M.para()}
  else if(f==='linea'||f==='elige'||f==='gana'||f==='pasa')M.para();
  if(!quieto){$('jg').scrollTop=0;const t=$('jg').querySelector('h2[tabindex]');t&&t.focus({preventScroll:true})}
 }
@@ -10376,7 +10401,7 @@ function marcador(){const o=S.pl.map((p,i)=>i).sort((x,y)=>S.pl[y].c.length-S.pl
  $('mks').innerHTML=o.map(i=>`<li><h3>${h(S.pl[i].n)}</h3>${fichas(i)}${S.pl[i].c.length?`<details><summary>Ver su línea del tiempo</summary>${lista(i)}</details>`:''}</li>`).join('');$('bor').textContent='Borrar la partida';ver('mar')}
 $('vma').onclick=marcador;$('vju').onclick=()=>pinta();
 $('bor').onclick=()=>{if($('bor').textContent==='Borrar la partida'){$('bor').textContent='Toca otra vez para borrarla del todo';return}A.inicio()};
-let deReg='ini';$('com').onclick=()=>{deReg='ini';ver('reg')};$('com2').onclick=()=>{deReg='mar';ver('reg')};$('vre').onclick=()=>deReg==='mar'&&S?marcador():inicio();
+let deReg='ini';$('com').onclick=()=>{deReg='ini';ver('reg')};$('com2').onclick=()=>{deReg='mar';ver('reg')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)para();else{if(vista==='esc')camara();if(vista==='jg')despierta()}});
 inicio();
 
